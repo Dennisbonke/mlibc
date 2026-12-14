@@ -96,6 +96,8 @@ inline int operator|(managarm::fs::Errors e, ToErrno) {
 			return ENOMEM;
 		case managarm::fs::Errors::READONLY_FILESYSTEM:
 			return EROFS;
+		case managarm::fs::Errors::SYMBOLIC_LINK_LOOP:
+			return ELOOP;
 	}
 
 	mlibc::panicLogger() << "unhandled managarm::fs::Errors " << static_cast<int32_t>(e)
